@@ -1,0 +1,1 @@
+Use cases describe object types, processes, and the needs of end users you are familiar with.
