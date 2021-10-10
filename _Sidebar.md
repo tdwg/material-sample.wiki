@@ -2,5 +2,5 @@
 * Diagrams
   * [ASC 1993 ERD](./ASC-1993-ERD)
   * [Specimen Observation Occurrence](./specimen-observation-occurrence)
-  * [Material Sample versus Information Artifact](./material-sample-versus-infomration-artifact)
+  * [Material Sample versus Information Artifact](./material-sample-versus-information-artifact)
 * Use Cases
