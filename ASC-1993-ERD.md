@@ -8,7 +8,7 @@ This model worked well for systematics collections as they were viewed then.
 
 It also accommodated observation data if you swap out (in-situ) observation for collection-object.
 
-It did NOT deal explicitly with living collections (botanical gardens), where samples could be taken from the same specimen at different times.  It could even be transplanted to different locations in the garden.  There was no explicit concept of the organism because in (most) systematics collections the specimen is removed from nature once, so specimen = organism.  The cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded (ringed) bird, or repeated cuttings from one tree to document phenology) by recording organism identifier (e.g., band code) in the sample record.
+It did NOT deal explicitly with repeated sample of the same organism (botanical gardens). There was no explicit concept of the organism because in (most) systematics collections most specimens are removed from nature only once, so specimen = organism.  The cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded (ringed) bird, or repeated cuttings from one tree to document phenology) by recording organism identifier (e.g., band code) in the sample record.
 
 
 ![](https://github.com/tdwg/material-sample/blob/main/resources/diagrams/asc-1993-main-erd.drawio.png)
