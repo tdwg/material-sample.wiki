@@ -22,4 +22,4 @@ Would our "problem" be solved by a single field populated with the appropriate n
 
 Here is slightly more elaborate illustration showing that digital records are eventually created for the different kinds of material samples, and that these can then be used as occurrence data.  The main distinction between material sample records and observation records is the reference to the real-world identifier of the sample.
 
-![](./material-sample-vs-info-artifact-w-records.drawio.png)
+![](https://github.com/tdwg/material-sample/blob/main/resources/diagrams/material-sample-vs-info-artifact-w-records.drawio.png)
