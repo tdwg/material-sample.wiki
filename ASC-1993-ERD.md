@@ -6,7 +6,7 @@ This diagram is relevant to our task of elaborating kinds of material samples be
 
 Although observation data was out of scope in that workshop, it was recognized that this model would work well for presence-only observation data used to document species distributions. The same concepts hold for simple field occurrence observations.
 
-This model did NOT deal explicitly with repeated sampling of the same organism. There was no explicit concept of the organism because in (most) systematics collections most specimens are removed from nature only once, so specimen = organism.  The cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded (ringed) bird, or repeated cuttings from one tree to document phenology) by recording an organism identifier (e.g., band code) in the sample record (=collection-object).
+This model did NOT deal explicitly with repeated sampling of the same organism. There was no explicit concept of the organism because in (most) systematics collections most specimens are removed from nature only once, so specimen = organism.  It was suggested that cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded [ringed] bird, or repeated cuttings from one tree to document phenology) could be handled by recording an organism identifier (e.g., band code) in the collection-object record.
 
 
 ![](https://github.com/tdwg/material-sample/blob/main/resources/diagrams/asc-1993-main-erd.drawio.png)
