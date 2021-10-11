@@ -12,7 +12,7 @@ The principles in designing our subclass hierarchy are:
 (Please correct or add if those statements are not true or insufficient.)
 
 
-Providers should characterize their data as specifically as possible, and leave it to the aggregators and end users to determine how to handle the dataset or determine the fitness of records.
+Assertion: providers should characterize their data as specifically as possible in the primary typing scheme, and use other fields to assist aggregators and end users to determine how to handle the dataset or determine the fitness of records.
 
 Would our "problem" be solved by a single field populated with the appropriate name of a leaf node?
 
