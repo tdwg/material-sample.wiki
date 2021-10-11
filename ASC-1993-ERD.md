@@ -1,14 +1,12 @@
 # Association of Systematics Collections (ASC) Information Model for Biological Collections (1993).
 
-An entity-relationship diagram (ERD) showing the main concepts in an information model for biological collections.
+Below is an entity-relationship diagram (ERD) showing the main concepts of an information model for biological collections. This view of fundamental collections data was validated by experts from virtually every biological discipline in natural history collections, including botany, entomology, invertebrate zoology, ichthyology, mammalogy, and paleontology. These concepts also appear in the organizational "classes" of the Darwin Core and other standards. 
 
-The ERD uses a common crows-foot (and hatching) notation to show the cardinalities at each end of the relationship.  This diagram also uses the subtyping (subclassing) convention to show, for example, that "bulk-sample", "lot", "specimen", etc. are among the kinds of "collection-object." The benefit of subtyping here is that it enabled all kinds of collection-objects to participate in the same kinds of relationships. Any of these collection-objects could be lent to someone. If a single specimen was removed from a lot and tracked separately, it would get it's own collection-object-id and the derived-from-collection-object would point to the parent object.  
+This diagram is relevant to our task of elaborating kinds of material samples because it shows that subtyping (subclassing) as a modeling methodology has been used in biodiversity informatics for almost 30 years. The purpose of this model was to begin the design of multi-disciplinary collection management systems (CMS).  The benefit of subtyping in that context was to recognize the common and distinct attributes of different kinds of collection objects, and to accommodate the sorting and tracking of objects as they are analyzed and documented. 
 
-This model worked well for systematics collections as they were viewed then. 
+Although observation data was out of scope in that workshop, it was recognized that this model would work well for presence-only observation data used to document species distributions. The same concepts hold for simple field occurrence observations.
 
-It also accommodated observation data if you swap out (in-situ) observation for collection-object.
-
-It did NOT deal explicitly with repeated sampling of the same organism. There was no explicit concept of the organism because in (most) systematics collections most specimens are removed from nature only once, so specimen = organism.  The cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded (ringed) bird, or repeated cuttings from one tree to document phenology) by recording organism identifier (e.g., band code) in the sample record.
+It did NOT deal explicitly with repeated sampling of the same organism. There was no explicit concept of the organism because in (most) systematics collections most specimens are removed from nature only once, so specimen = organism.  The cases of an organism being sampled repeatedly in the field (e.g., repeated blood draws in the recapture of a banded (ringed) bird, or repeated cuttings from one tree to document phenology) by recording an organism identifier (e.g., band code) in the sample record (=collection-object).
 
 
 ![](https://github.com/tdwg/material-sample/blob/main/resources/diagrams/asc-1993-main-erd.drawio.png)
