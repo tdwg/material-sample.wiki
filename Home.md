@@ -1,6 +1,6 @@
 Welcome to the material-sample wiki!  Please feel free to add to and edit pages here.
 
-The main challenge facing primary biodiversity data publishing and integration is to agree on how a publisher should encode and how aggregators and end users should interpret data about:
+The main challenge facing primary biodiversity data publishing and integration is to agree on how publishers should encode and how aggregators and end users should interpret data about:
 
 1) Organism
 2) Occurrence, and 
