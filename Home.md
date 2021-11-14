@@ -83,7 +83,7 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 | Inst-2   | Botany  |  23499458 | ABC-5678 | [GUID-1]  |
 | Inst-3   | Bot     |  65487815 | ABC-5678 | [GUID-1]  |
 
-\* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned until the specimen is cataloged (by the CMS), the first institution needs to catalog the first duplicate before distributing the others, or needs to send the GUID along after the duplicates are distributed. 
+\* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned (by the CMS) until the specimen is cataloged, the first institution needs to catalog the first duplicate before distributing the others, or needs to send the GUID along after the duplicates are distributed. 
 
 
 4) The same plant collected repeatedly at different times of year to get leaf-buds, leaves, flowers, fruits
@@ -92,7 +92,7 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 
     \* the 4 occurrences need to be linked by a common `dwc:organismID`
 
-5) An endangered Hawaiian bird is captured, banded, has blood drawn to screen for malaria (viruses, etc.), and then released. Later it is recaptured, has blood sampled, and released.
+5) An endangered Hawaiian bird is captured, banded, has blood drawn to screen for malaria (or viruses, etc.), and then released. Later it is recaptured, has blood sampled, and released.
 	
     1 organism : 2 occurrences : 2 material-samples [several subsamples could be derived from these, each with subsampling who, when, what, how data]
 
