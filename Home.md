@@ -1,20 +1,21 @@
 Welcome to the material-sample wiki!  Please feel free to add to and edit pages here.
 
-The main challenge facing primary biodiversity data publishing and integration is to agree on how publishers should encode and how aggregators and end users should interpret data about:
+An important challenge facing primary biodiversity data publishing and integration is the encoding and interpretation of data:
 
-1) Organism
-2) Occurrence, and 
-3) Material-sample (all the subtypes)
+1) Organisms
+2) Occurrences, and 
+3) Material-samples (all the subtypes)
 
+The Material Sample Task Group aims to clarify how data publishers should encode and aggregators and end users should interpret records about material samples and the occurrences and organisms they infer.
 
-## Some simple definitions taken from wikipedia or dictionaries:
+## Some simple definitions taken from Wikipedia or dictionaries:
 
-+ organism: [wikipedia](https://en.wikipedia.org/wiki/Organism) an organism (from Greek: organismos) is any organic, living system that functions as an individual entity.  
++ Organism: [wikipedia](https://en.wikipedia.org/wiki/Organism) an organism (from Greek: organismos) is any organic, living system that functions as an individual entity.  
 
-+ occurrence (defining a biological occurrence):  [Not from dictionary or Wikipedia] The existence of an organism at a place and time.  
++ Occurrence (defining a biological occurrence):  [Not from dictionary or Wikipedia] The existence of an organism at a place and time.  
     The only restriction we *might* put on this is that occurrence could/should be categorized as natural (occurrence in nature) versus human facilitated.  This is controversial (both sides of this have been expressed in the discussion), needs resolution, and our definition should include clarification of this.
 
-+ material-sample:  [wikipedia](https://en.wikipedia.org/wiki/Sample_(material)):  a _sample_ is a limited quantity of something [or in BDI usage a group of organisms, a single organism, or a part of an organism, or parts of multiple organisms, including free macro-molecules] that is intended to be similar to and represent a larger amount of that thing(s); i.e., local population(s) of organisms. The things could be countable objects such as individual items available as units for sale, or an uncountable material. 
++ Material-Sample:  [wikipedia](https://en.wikipedia.org/wiki/Sample_(material)):  a _sample_ is a limited quantity of something [or in BDI usage a group of organisms, a single organism, or a part of an organism, or parts of multiple organisms, including free macro-molecules] that is intended to be similar to and represent a larger amount of that thing(s); i.e., local population(s) of organisms. The things could be countable objects such as individual items available as units for sale, or an uncountable material. 
 
 [Can we defer talking about observations (bco:information-artifacts) in this analysis? Is it true that wherever an observation could be considered our scenarios, a material sample could be also collected in a comparable scenario?  We can check later whether the absence of a material-sample should change how data are published and interpreted in ways that are not obvious.]
 
@@ -25,7 +26,7 @@ Where do (should) properties attach to these classes?  [For convenience, I've us
 
 - Organism [Org]: Taxonomic Identification (invariant), caste (social insects), sex (can change over time in some taxa), age-class (changes over time, so better a property of Occurrence) 
 
-- Occurrence [Occ]= { [Organism] + [Event] } : [Date], [Time], [Collector(s)], [Method] + [Locality] LocalityDescription, Latitude, Longitude, Country, State-Prov, County, etc.
+- Occurrence [Occ]= [Organism] + [Event] : [Date], [Time], [Collector(s)], [Method] + [Locality] LocalityDescription, Latitude, Longitude, Country, State-Prov, County, etc.
 
 - Material-sample [MatSam]:  parts of organism, preparation (method and materials), storage, disposition, history (loan, exhibit)
 
@@ -62,39 +63,38 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
     1 organism : 1 occurrence : 3 material-samples
 
     - [Org] `dwc:scientificName`, [Occ] `dwc:occurrenceID`, `dwc:eventDate`, `dwc:recordedBy`, `dwc:locality`, [MatSam] `dwc:preparations`: "Skull" | "Skin" | tissue (EtOH)"
-        - `dwc:occurrenceID`, `dwc:preparations`: "Skin"
-        - `dwc:occurrenceID`, `dwc:preparations`: "Skull"
-        - `dwc:occurrenceID`, `dwc:preparations`: "tissue sample: 95% EtOH stored in -80 deg C"
+        - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "Skin"
+        - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "Skull"
+        - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "tissue sample: 95% EtOH stored in -80 deg C"
 	
 
 3) three cuttings are taken from a shrub, one kept, two distributed to other herbaria
 	
     1 organism : 1 occurrence : 3 material-samples (all with different institution/collection codes and accession numbers)
 
-        The disipline-specific practice is to identify the organism:occurrence by the "CollectorsNumber".
+        The practice in Botany is to identify the organism:occurrence by the "CollectorsNumber".
+        
+| `dwc:institutionCode` | `dwc:collectionCode` | `dwc:catalogNumber` | `dwc:collectorsNumber` | `dwc:occurrenceID` |
+|-----------------------|----------------------|--------------------:|:----------------------:|--------------------|
+| Inst-1   | Bot     |  19283837 | ABC-5678 | [GUID-1]* |
+| Inst-2   | Botany  |  23499458 | ABC-5678 | [GUID-1]  |
+| Inst-3   | Bot     |  65487815 | ABC-5678 | [GUID-1]  |
 
-        [Still working on the encoding scheme for this scenario.]
-        {
-        * instCode, collCode, catalogNumber, collectorsNumber, dwc:occurrenceID 
-        * instCode, collCode, catalogNumber, collectorsNumber, dwc:occurrenceID
-        * instCode, collCode, catalogNumber, collectorsNumber, dwc:occurrenceID
-        }
+\* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned until the specimen is cataloged (by the CMS), the first institution needs to catalog the first duplicate before distributing the others, or needs to send the GUID along after the duplicates are distributed. 
 
 
-4) same plant collected repeatedly at different times of year to get buds, leaves, flowers, fruits
+4) same plant collected repeatedly at different times of year to get leaf-buds, leaves, flowers, fruits
 
-        - 1 organism : 4 occurrences : 4 material-samples
-            - 4 separate herbarium sheets, each with a different accession number.
+- 1 organism : 4 occurrences : 4 material-samples
 
-                Note, the occurrences are different times, but the same locality
-
+    \* the 4 occurrences need to be linked by a common `dwc:organismID`
 
 5) Endangered Hawaiian bird captured, banded, blood drawn to screen for malaria (viruses, etc.), then released, recaptured, and blood drawn again.
 	
 	1 organism 	: 2 occurrences : 2 material-samples [several subsamples could be derived from these, each with subsampling who, when, what, how data]
 
 
-6) [more examples where an organism is sampled or observed repeatedly...]
+6) [more examples where the cardinalities of organism : occurrence : material-sample are not 1:1:1]
 
 
 
