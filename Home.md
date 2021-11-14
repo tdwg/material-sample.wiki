@@ -45,7 +45,7 @@ How does the publisher communicate to the aggregator and downstream users what e
     - [Org] `dwc:scientificName`, [Occ]  `dwc:occurrenceID`, `dwc:eventDate`, `dwc:recordedBy`, `dwc:locality`, [MatSam] materialSampleType (Preserved Specimen), `dwc:preparations`: "whole animal (EtOH)"
 
 
-1) a salamander (organism) is collected, a tissue sample taken and placed in 95% EtOH and frozen in liquid nitrogen (LN2).  There are two material samples, the "whole" specimen and the tissue sample. (Typically the whole specimen is also considered the organism and occurrence;
+1) A salamander (organism) is collected, a tissue sample taken and placed in 95% EtOH and frozen in liquid nitrogen (LN2).  There are two material samples, the "whole" specimen and the tissue sample. (Typically the whole specimen is also considered the organism and occurrence;
 the tissue-sample typically gets another identifier, at least a subnumber, so that it's trackable independently of the whole specimen.)
 
     1 organism : 1 occurrence : 2 material-samples
@@ -58,21 +58,24 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
         - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "tissue (EtOH)", `ggbn?:storageRegime`: "ultracold"
 
 
-2) a mouse is collected, a tissue sample taken and the whole specimen is prepared into a standard skin and skull. This is essentially the same as #1 except that the preparations are obviously not the whole specimen.
+2) A mouse is collected, a tissue sample taken and the whole specimen is prepared into a standard skin and skull. This is essentially the same as #1 except that the preparations are obviously not the whole specimen.
 
     1 organism : 1 occurrence : 3 material-samples
 
-    - [Org] `dwc:scientificName`, [Occ] `dwc:occurrenceID`, `dwc:eventDate`, `dwc:recordedBy`, `dwc:locality`, [MatSam] `dwc:preparations`: "Skull" | "Skin" | tissue (EtOH)"
+    - [Org] `dwc:scientificName`, [Occ] `dwc:occurrenceID`, `dwc:eventDate`, `dwc:recordedBy`, `dwc:locality`, [MatSam] `dwc:preparations`: "Skull" | "Skin" | tissue (95% EtOH)"*
         - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "Skin"
         - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "Skull"
-        - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "tissue sample: 95% EtOH stored in -80 deg C"
-	
+        - `dwc:occurrenceID`, `dwc:materialSampleID`, `dwc:preparations`: "tissue sample (95% EtOH in ultracold)"
 
-3) three cuttings are taken from a shrub, one kept, two distributed to other herbaria
+\* Material-sample data can be denormalized for convenience in the [Org]+[Occ] record. 
+
+3) Three cuttings are taken from a shrub, one kept, two distributed to other herbaria
 	
     1 organism : 1 occurrence : 3 material-samples (all with different institution/collection codes and accession numbers)
 
-        The practice in Botany is to identify the organism:occurrence by the "CollectorsNumber".
+    The practice in Botany is to identify the organism:occurrence by the "CollectorsNumber".
+
+    These would (should) show up in an aggregator as:
         
 | `dwc:institutionCode` | `dwc:collectionCode` | `dwc:catalogNumber` | `dwc:collectorsNumber` | `dwc:occurrenceID` |
 |-----------------------|----------------------|--------------------:|:----------------------:|--------------------|
@@ -83,15 +86,15 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 \* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned until the specimen is cataloged (by the CMS), the first institution needs to catalog the first duplicate before distributing the others, or needs to send the GUID along after the duplicates are distributed. 
 
 
-4) same plant collected repeatedly at different times of year to get leaf-buds, leaves, flowers, fruits
+4) The same plant collected repeatedly at different times of year to get leaf-buds, leaves, flowers, fruits
 
 - 1 organism : 4 occurrences : 4 material-samples
 
     \* the 4 occurrences need to be linked by a common `dwc:organismID`
 
-5) Endangered Hawaiian bird captured, banded, blood drawn to screen for malaria (viruses, etc.), then released, recaptured, and blood drawn again.
+5) An endangered Hawaiian bird is captured, banded, has blood drawn to screen for malaria (viruses, etc.), and then released. Later it is recaptured, has blood sampled, and released.
 	
-	1 organism 	: 2 occurrences : 2 material-samples [several subsamples could be derived from these, each with subsampling who, when, what, how data]
+    1 organism : 2 occurrences : 2 material-samples [several subsamples could be derived from these, each with subsampling who, when, what, how data]
 
 
 6) [more examples where the cardinalities of organism : occurrence : material-sample are not 1:1:1]
