@@ -1,6 +1,6 @@
-Welcome to the material-sample wiki!  Please feel free to add to and edit pages here.
+**Welcome to the material-sample wiki!  Please feel free to add to and edit pages here.**
 
-An important challenge facing primary biodiversity data publishing and integration is the encoding and interpretation of data:
+An important challenge facing primary biodiversity data publishing and integration is the encoding and interpretation of data about:
 
 1) Organisms
 2) Occurrences, and 
@@ -13,7 +13,7 @@ The Material Sample Task Group aims to clarify how data publishers should encode
 + Organism: [wikipedia](https://en.wikipedia.org/wiki/Organism) an organism (from Greek: organismos) is any organic, living system that functions as an individual entity.  
 
 + Occurrence (defining a biological occurrence):  [Not from dictionary or Wikipedia] The existence of an organism at a place and time.  
-    The only restriction we *might* put on this is that occurrence could/should be categorized as natural (occurrence in nature) versus human facilitated.  This is controversial (both sides of this have been expressed in the discussion), needs resolution, and our definition should include clarification of this.
+    The only restriction we *might* put on this is that occurrence could/should be categorized as natural (occurrence in nature) versus human facilitated.  This is controversial (both sides of this have been expressed in the discussion). The issue needs resolution, and our definition/documentation should address the issue and guide users explicitly.
 
 + Material-Sample:  [wikipedia](https://en.wikipedia.org/wiki/Sample_(material)):  a _sample_ is a limited quantity of something [or in BDI usage a group of organisms, a single organism, or a part of an organism, or parts of multiple organisms, including free macro-molecules] that is intended to be similar to and represent a larger amount of that thing(s); i.e., local population(s) of organisms. The things could be countable objects such as individual items available as units for sale, or an uncountable material. 
 
