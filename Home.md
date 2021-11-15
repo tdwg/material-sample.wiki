@@ -96,8 +96,11 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 	
     1 organism : 2 occurrences : 2 material-samples [several subsamples could be derived from these, each with subsampling who, when, what, how data]
 
+6) A water sample is collected and processed using 'omics approaches to assess what species occur at a particular location and date.
 
-6) [more examples where the cardinalities of organism : occurrence : material-sample are not 1:1:1]
+   >1 organism : >1 occurrences : 1 material-sample
+
+7) [more examples where the cardinalities of organism : occurrence : material-sample are not 1:1:1]
 
 
 
