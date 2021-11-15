@@ -98,7 +98,7 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 
 6) A water sample is collected and processed using 'omics approaches to assess what species occur at a particular location and date.
 
-   >1 organism : >1 occurrences : 1 material-sample
+   more than 1 organism :  more than 1 occurrence : 1 material-sample
 
 7) [more examples where the cardinalities of organism : occurrence : material-sample are not 1:1:1]
 
