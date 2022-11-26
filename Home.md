@@ -22,13 +22,14 @@ The Material Sample Task Group aims to clarify how data publishers should encode
 
 ## Class - Properties
 
-Where do (should) properties attach to these classes?  [For convenience, I've used informal language to denote property concepts rather than DwC terms. We can substitute [DwC terms](https://dwc.tdwg.org/terms/) later.]
+Where do (should) properties attach to these classes?  [For convenience, I've used informal language to denote property concepts rather than DwC terms. We can substitute [DwC terms](https://dwc.tdwg.org/terms/) later.]  
 
-- Organism [Org]: Taxonomic Identification (invariant), caste (social insects), sex (can change over time in some taxa), age-class (changes over time, so better a property of Occurrence) 
+- Organism [Org]: Taxonomic identity, Caste (social insects), Sex (invariant for most, but can change over time in some taxa); AgeClass changes over time, so more correctly a property of Occurrence, i.e., the Organism at a point in time.
 
-- Occurrence [Occ]= [Organism] + [Event] : [Date], [Time], [Collector(s)], [Method] + [Locality] LocalityDescription, Latitude, Longitude, Country, State-Prov, County, etc.
+- Occurrence [Occ] = [Organism], [Event] : Date, Time, [Locality], Collector(s), Method
+    - [Locality] : LocalityDescription, Latitude, Longitude, Country, State-Prov, County, etc.
 
-- Material-sample [MatSam]:  parts of organism, preparation (method and materials), storage, disposition, history (loan, exhibit)
+- Material-sample [MatSam]:  part(s) of organism, preparation (method and materials), storage, disposition, history (loan, exhibit)
 
 
 ## Encoding classes represented or inferred
@@ -38,7 +39,7 @@ How does the publisher communicate to the aggregator and downstream users what e
 
 # Scenarios
 
-0) The trivial case occurs with a discipline like herpetology, where an organism is collected and preserved whole, and represented that way in the collection catalog. (Comparable cases occur in virtually every other collection discipline.) 
+0) The trivial case occurs with a discipline like herpetology, where an organism is collected and preserved whole, and represented that way in the collection catalog. (Comparable cases occur in virtually every other biodiversity collection discipline.) 
 
     1 organism : 1 occurrence : 1 material-sample
 
@@ -48,7 +49,7 @@ How does the publisher communicate to the aggregator and downstream users what e
 1) A salamander (organism) is collected, a tissue sample taken and placed in 95% EtOH and frozen in liquid nitrogen (LN2).  There are two material samples, the "whole" specimen and the tissue sample. (Typically the whole specimen is also considered the organism and occurrence;
 the tissue-sample typically gets another identifier, at least a subnumber, so that it's trackable independently of the whole specimen.)
 
-    1 organism : 1 occurrence : 2 material-samples
+    1 organism : 1 occurrence : 2 material-samples/perserved-specimens
 
     __Main-Record__
     - [Org] `dwc:scientificName`, [Occ] `dwc:occurrenceID`, `dwc:eventDate`, `dwc:recordedBy`, `dwc:locality`, [MatSam] materialSampleType (Preserved Specimen), `dwc:preparations`: "whole animal (EtOH) | tissue (EtOH)"
@@ -73,17 +74,17 @@ the tissue-sample typically gets another identifier, at least a subnumber, so th
 	
     1 organism : 1 occurrence : 3 material-samples (all with different institution/collection codes and accession numbers)
 
-    The practice in Botany is to identify the organism:occurrence by the "CollectorsNumber".
+    The practice in many herbaria is to identify the organism:occurrence by the "CollectorsNumber".
 
     These would (should) show up in an aggregator as:
         
-| `dwc:institutionCode` | `dwc:collectionCode` | `dwc:catalogNumber` | `dwc:collectorsNumber` | `dwc:occurrenceID` |
-|-----------------------|----------------------|--------------------:|:----------------------:|--------------------|
-| Inst-1   | Bot     |  19283837 | ABC-5678 | [GUID-1]* |
-| Inst-2   | Botany  |  23499458 | ABC-5678 | [GUID-1]  |
-| Inst-3   | Bot     |  65487815 | ABC-5678 | [GUID-1]  |
+| `dwc:institutionCode` | `dwc:collectionCode` | `dwc:catalogNumber` | `dwc:collectorsNumber` | `dwc:occurrenceID` | `preservedSpecimenID` |
+|-----------------------|----------------------|--------------------:|:----------------------:|--------------------|-----------------------|
+| Inst-1   | Bot     |  19283837 | ABC-5678 | GUID-1* | GUID-3 |
+| Inst-2   | Botany  |  23499458 | ABC-5678 | GUID-1  | GUID-4 |
+| Inst-3   | Bot     |  65487815 | ABC-5678 | GUID-1  | GUID-5 |
 
-\* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned (by the CMS) until the specimen is cataloged, the first institution needs to catalog the first duplicate before distributing the others, or needs to send the GUID along after the duplicates are distributed. 
+\* Given that GUIDs for `dwc:occurrenceID` probably aren't assigned (by the CMS) until the specimen is cataloged, the first institution needs to catalog the first duplicate before distributing the others, or needs to send (push) the GUID along after the duplicates are distributed. 
 
 
 4) The same plant collected repeatedly at different times of year to get leaf-buds, leaves, flowers, fruits
